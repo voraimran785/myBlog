@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imranbhai Vora — Oracle DBA & Data Migration Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0B1F;
+    --paper:#FAF9FC;
+    --panel:#FFFFFF;
+    --ink:#161221;
+    --ink-soft:#67617A;
+    --line:#EAE6F2;
+    --violet:#7C3AED;
+    --violet-2:#A78BFA;
+    --pink:#EC4899;
+    --orange:#FB923C;
+    --cyan:#22D3EE;
+    --grad: linear-gradient(120deg, var(--violet) 0%, var(--pink) 50%, var(--orange) 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Fraunces',serif; letter-spacing:-0.015em; }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--violet);color:#fff;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--violet);outline-offset:3px;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px;}
+
+  /* progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--grad);width:0%;z-index:200;transition:width .1s ease;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(250,249,252,0.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;}
+  .logo{ font-family:'Fraunces',serif;font-weight:700;font-size:1.12rem; display:flex;align-items:center;gap:10px; }
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono';font-size:0.75rem;font-weight:700;color:#fff;
+  }
+  .navlinks{display:flex;gap:30px;font-size:0.9rem;color:var(--ink-soft);font-weight:500;}
+  .navlinks a{transition:color .15s ease;}
+  .navlinks a:hover{color:var(--violet);}
+  .nav-cta{
+    padding:10px 20px;border-radius:999px;font-size:0.85rem;font-weight:700;
+    background:var(--ink);color:#fff;
+  }
+
+  /* HERO — blog masthead */
+  header.hero{
+    position:relative;
+    padding:80px 0 90px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  #blob-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0.9;}
+  header.hero .wrap{position:relative;z-index:2;}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+    font-family:'JetBrains Mono';font-size:0.76rem;color:var(--cyan);font-weight:500;
+    letter-spacing:0.04em;margin-bottom:28px;
+  }
+  .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(34,211,238,0.2);}
+  h1.name{
+    font-size:clamp(2.6rem,7vw,5rem);
+    font-weight:800;
+    line-height:1.02;
+    color:#fff;
+    margin-bottom:22px;
+    max-width:780px;
+  }
+  h1.name .grad-word{
+    background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .role{
+    font-size:clamp(1.1rem,2.1vw,1.3rem);
+    color:#C9C4DB;
+    max-width:600px;
+    margin-bottom:38px;
+    min-height:2.6em;
+  }
+  .role .cursor{display:inline-block;width:2px;background:var(--cyan);margin-left:2px;animation:blink 0.9s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .role b{color:#fff;font-weight:700;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+  .btn{
+    padding:14px 28px;border-radius:10px;font-size:0.92rem;font-weight:700;
+    transition:transform .2s ease, box-shadow .2s ease;border:1px solid transparent;
+  }
+  .btn-solid{background:var(--grad);color:#fff;box-shadow:0 12px 28px -10px rgba(124,58,237,0.6);}
+  .btn-solid:hover{transform:translateY(-2px) scale(1.02);}
+  .btn-ghost{border-color:rgba(255,255,255,0.25);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,0.08);transform:translateY(-2px);}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:640px;}
+  .hstat{
+    background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+    border-radius:14px;padding:20px;
+  }
+  .hstat b{display:block;font-family:'Fraunces';font-size:2rem;font-weight:800;color:#fff;margin-bottom:2px;}
+  .hstat span{font-family:'JetBrains Mono';font-size:0.7rem;color:#9891B0;letter-spacing:0.03em;}
+  @media (max-width:640px){ .hero-stats{grid-template-columns:1fr;} }
+
+  /* SECTIONS */
+  section{padding:84px 0;}
+  .section-head{margin-bottom:44px;}
+  .eyebrow-tag{
+    display:inline-block;font-family:'JetBrains Mono';font-size:0.76rem;font-weight:600;
+    padding:6px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .tag-violet{background:#F1E9FE;color:var(--violet);}
+  .tag-pink{background:#FDE9F3;color:var(--pink);}
+  .tag-orange{background:#FFF1E4;color:#C2680C;}
+  .tag-cyan{background:#E3FAFE;color:#0891A8;}
+  h2{font-size:2rem;font-weight:800;}
+
+  /* ABOUT — blog article style */
+  .about-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:start;}
+  .about-grid p{color:var(--ink-soft);margin-bottom:16px;font-size:1.08rem;}
+  .stat-list{display:flex;flex-direction:column;gap:16px;}
+  .stat{
+    border-radius:16px;padding:20px 22px;
+    background:linear-gradient(135deg, #F1E9FE, #FDE9F3);
+    position:relative;overflow:hidden;
+  }
+  .stat b{display:block;font-family:'Fraunces';font-size:2rem;font-weight:800;color:var(--ink);}
+  .stat span{color:var(--ink-soft);font-size:0.82rem;font-family:'JetBrains Mono';}
+  @media (max-width:740px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* EXPERIENCE */
+  .exp-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px;
+    position:relative;overflow:hidden;box-shadow:0 20px 50px -30px rgba(124,58,237,0.3);
+  }
+  .exp-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad);}
+  .exp-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .exp-head h3{font-size:1.3rem;font-weight:700;}
+  .exp-badge{font-family:'JetBrains Mono';font-size:0.78rem;color:#fff;background:var(--ink);
+    padding:6px 14px;border-radius:999px;}
+  .exp-card p{color:var(--ink-soft);font-size:1rem;}
+
+  /* WORK — blog cards */
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .work-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:30px;transition:transform .25s ease, box-shadow .25s ease;position:relative;
+  }
+  .work-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -20px rgba(124,58,237,0.28);}
+  .work-card::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:18px 18px 0 0;
+    background:var(--card-accent, var(--grad));
+  }
+  .work-card h3{margin:14px 0 10px;font-size:1.28rem;font-weight:700;}
+  .work-card p{color:var(--ink-soft);font-size:0.96rem;}
+  @media (max-width:740px){ .work-grid{grid-template-columns:1fr;} }
+
+  /* SKILLS */
+  .skill-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .skill-pill{
+    padding:12px 22px;border-radius:999px;
+    font-size:0.9rem;font-weight:700;color:#fff;
+    transition:transform .18s ease;
+  }
+  .skill-pill:hover{transform:translateY(-3px) scale(1.03);}
+
+  /* NETWORK */
+  .network-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .net-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:24px;display:flex;align-items:center;gap:14px;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .net-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(124,58,237,0.3);}
+  .net-icon{
+    width:46px;height:46px;border-radius:12px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-weight:700;font-size:0.85rem;flex-shrink:0;font-family:'JetBrains Mono';
+  }
+  .net-meta .net-label{font-weight:700;font-size:0.98rem;}
+  .net-meta .net-handle{color:var(--ink-soft);font-size:0.82rem;font-family:'JetBrains Mono';}
+  @media (max-width:740px){ .network-grid{grid-template-columns:1fr;} }
+
+  /* FOOTER */
+  footer{padding:50px 0;background:var(--bg);color:#8F89A6;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer p{font-size:0.85rem;}
+  footer .mono{color:#5C5578;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!--
+  EDIT GUIDE:
+  1. Work section mein "work-grid" ke andar apne actual migration/DBA projects ki details daalein.
+  2. Skills "skill-row" mein add/remove kar sakte hain.
+  3. Links "network-grid" section mein hain.
+-->
+
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="logo-mark">IV</span> Imranbhai Vora</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+    </div>
+    <a href="#network" class="nav-cta">Connect</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="blob-canvas"></canvas>
+  <div class="wrap">
+    <div class="kicker">ORACLE DBA · DATA MIGRATION SPECIALIST</div>
+    <h1 class="name">Building reliable <span class="grad-word">data infrastructure</span> for banking systems.</h1>
+    <p class="role" id="typedRole"></p>
+    <div class="hero-cta">
+      <a href="#network" class="btn btn-solid">Connect With Me</a>
+      <a href="#work" class="btn btn-ghost">View Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b class="counter" data-target="7.5" data-suffix="+">0</b><span>YEARS EXPERIENCE</span></div>
+      <div class="hstat"><b class="counter" data-target="20" data-suffix="+">0</b><span>CLIENTS MIGRATED</span></div>
+      <div class="hstat"><b>Zero-loss</b><span>MIGRATION RECORD</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-tag tag-violet">01 · ABOUT</span>
+      <h2>Who I am</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>Main ek Oracle DBA hun, currently Team Lead — Technical Support (SQL/PLSQL) at BANKAI Informatics (Dec 2018–Present). 7.5+ saal ka experience hai Oracle databases (10g se 19c tak) ke saath, banking domain mein.</p>
+        <p>Data migration, performance tuning, Data Guard configuration, aur ETL pipeline design mein expertise hai — 20+ banking clients ke liye zero-data-loss migrations lead ki hain.</p>
+      </div>
+      <div class="stat-list">
+        <div class="stat"><b>7.5+</b><span>YEARS_EXPERIENCE</span></div>
+        <div class="stat"><b>20+</b><span>BANKING_CLIENTS</span></div>
+        <div class="stat"><b>Zero-loss</b><span>MIGRATION_STANDARD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-tag tag-pink">02 · EXPERIENCE</span>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-head">
+        <h3>Team Lead — Technical Support (SQL/PLSQL)</h3>
+        <span class="exp-badge">Dec 2018 — Present</span>
+      </div>
+      <p>BANKAI Informatics · Leading data migration projects for multiple banking clients, configuring Oracle Data Guard for disaster recovery, automating backup/recovery with RMAN and shell scripting, and administering Oracle databases across Linux and Windows platforms.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-tag tag-orange">03 · WORK</span>
+      <h2>Featured projects</h2>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-card" style="--card-accent:linear-gradient(90deg,var(--violet),var(--pink));">
+        <h3>Banking Data Migration Projects</h3>
+        <p>Successfully migrated critical banking data for 20+ clients, ensuring zero data loss and full compliance with industry standards.</p>
+      </div>
+      <div class="work-card" style="--card-accent:linear-gradient(90deg,var(--cyan),var(--violet));">
+        <h3>ETL Pipeline Design</h3>
+        <p>Designed and optimized ETL pipelines for data warehousing projects using Talend and ESF ETL tools, streamlining reporting processes.</p>
+      </div>
+      <div class="work-card" style="--card-accent:linear-gradient(90deg,var(--orange),var(--pink));">
+        <h3>Oracle Data Guard Setup</h3>
+        <p>Configured and managed Oracle Data Guard and Log Shipping for disaster recovery and high availability across banking systems.</p>
+      </div>
+      <div class="work-card" style="--card-accent:linear-gradient(90deg,var(--pink),var(--cyan));">
+        <h3>Backup & Recovery Automation</h3>
+        <p>Automated hot, cold, and RMAN backups and recovery procedures using shell scripting and crontab, reducing manual effort significantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-tag tag-cyan">04 · SKILLS</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-row reveal">
+      <span class="skill-pill" style="background:var(--violet);">Oracle DBA (10g–19c)</span>
+      <span class="skill-pill" style="background:var(--pink);">SQL / PLSQL</span>
+      <span class="skill-pill" style="background:var(--orange);">Data Migration</span>
+      <span class="skill-pill" style="background:#0891A8;">RMAN Backup & Recovery</span>
+      <span class="skill-pill" style="background:var(--violet-2);">Data Guard</span>
+      <span class="skill-pill" style="background:#E11D48;">ETL (Talend, ESF)</span>
+      <span class="skill-pill" style="background:#C2680C;">Performance Tuning</span>
+      <span class="skill-pill" style="background:#6D28D9;">Linux / Windows Admin</span>
+      <span class="skill-pill" style="background:#DB2777;">SQL Server</span>
+      <span class="skill-pill" style="background:#0EA5A5;">PostgreSQL</span>
+    </div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow-tag tag-violet">05 · CONNECT</span>
+      <h2>Let's talk</h2>
+    </div>
+    <div class="network-grid reveal">
+      <a href="https://www.linkedin.com/in/vora-imran-oracle-dba-8a2327175" target="_blank" rel="noopener" class="net-card">
+        <div class="net-icon">Li</div>
+        <div class="net-meta">
+          <div class="net-label">LinkedIn</div>
+          <div class="net-handle">vora-imran-oracle-dba</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/imran_v_785" target="_blank" rel="noopener" class="net-card">
+        <div class="net-icon">Ig</div>
+        <div class="net-meta">
+          <div class="net-label">Instagram</div>
+          <div class="net-handle">@imran_v_785</div>
+        </div>
+      </a>
+      <a href="mailto:patdiyaimran786@gmail.com" class="net-card">
+        <div class="net-icon">@</div>
+        <div class="net-meta">
+          <div class="net-label">Email</div>
+          <div class="net-handle">patdiyaimran786@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Imranbhai Vora. Sabhi rights reserved.</p>
+    <p class="mono">built_with :: claude</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  const progressBar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated counters
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const isDecimal = target % 1 !== 0;
+        let current = 0;
+        const step = target / 40;
+        const tick = () => {
+          current += step;
+          if (current >= target) {
+            el.textContent = (isDecimal ? target.toFixed(1) : target) + suffix;
+          } else {
+            el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+            requestAnimationFrame(tick);
+          }
+        };
+        tick();
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // Typing effect for role text
+  const roleText = "Team Lead, Technical Support (SQL/PLSQL) at BANKAI Informatics — 7.5+ years managing Oracle databases across banking clients, specializing in data migration, Data Guard, and ETL pipelines.";
+  const roleEl = document.getElementById('typedRole');
+  let idx = 0;
+  function typeWriter() {
+    if (idx <= roleText.length) {
+      roleEl.innerHTML = roleText.slice(0, idx) + '<span class="cursor">&nbsp;</span>';
+      idx++;
+      setTimeout(typeWriter, 14);
+    } else {
+      roleEl.innerHTML = roleText + '<span class="cursor">&nbsp;</span>';
+    }
+  }
+  typeWriter();
+
+  // Mouse-following gradient blob canvas
+  const canvas = document.getElementById('blob-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let mouseX = W * 0.7, mouseY = H * 0.3;
+  let blobX = mouseX, blobY = mouseY;
+  window.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+    }
+  });
+
+  const blobs = [
+    { color: 'rgba(124,58,237,0.35)', r: 260, dx: 0.06 },
+    { color: 'rgba(236,72,153,0.28)', r: 220, dx: -0.04 },
+    { color: 'rgba(34,211,238,0.22)', r: 200, dx: 0.03 },
+  ];
+  let t = 0;
+  function animate() {
+    t += 0.01;
+    blobX += (mouseX - blobX) * 0.03;
+    blobY += (mouseY - blobY) * 0.03;
+    ctx.clearRect(0, 0, W, H);
+    blobs.forEach((b, i) => {
+      const ox = Math.sin(t + i * 2) * 60;
+      const oy = Math.cos(t + i * 1.5) * 60;
+      const x = blobX + ox * (i + 1) * 0.5;
+      const y = blobY * 0.6 + oy * (i + 1) * 0.4 + i * 30;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+      grad.addColorStop(0, b.color);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
